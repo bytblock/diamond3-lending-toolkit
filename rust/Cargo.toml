@@ -1,0 +1,55 @@
+[package]
+name = "diamond3-lending-toolkit"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Ethereum libraries - using Alloy (modern, maintained)
+alloy = { version = "0.1", features = ["full"] }
+alloy-primitives = "0.7"
+alloy-sol-types = "0.7"
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Environment variables
+dotenv = "0.15"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Utilities
+hex = "0.4"
+eyre = "0.6"
+
+[[bin]]
+name = "deposit"
+path = "src/bin/deposit.rs"
+
+[[bin]]
+name = "borrow"
+path = "src/bin/borrow.rs"
+
+[[bin]]
+name = "repay"
+path = "src/bin/repay.rs"
+
+[[bin]]
+name = "withdraw"
+path = "src/bin/withdraw.rs"
+
+[[bin]]
+name = "monitor"
+path = "src/bin/monitor.rs"
